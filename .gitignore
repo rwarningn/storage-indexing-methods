@@ -1,0 +1,22 @@
+# env
+.env
+
+# data
+data/raw/*
+data/processed/*
+!data/raw/.keep
+!data/processed/.keep
+
+# reports
+reports/plots/*
+reports/*.csv
+reports/*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pg-indexes-hw
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: indexes_hw
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_indexes_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d indexes_hw"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pg_indexes_data:
